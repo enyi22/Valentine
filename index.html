@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💘</title>
+
+  <!-- Romantic Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffe6ee;
+      font-family: "Pacifico", cursive;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      position: relative;
+      max-width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .gif-container {
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #d6336c;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 8px;
+      transition: all 0.3s ease;
+      font-family: "Pacifico", cursive;
+      min-width: 90px;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #adb5bd;
+      color: white;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      .gif-container img {
+        width: 160px !important;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: float 4s linear infinite;
+      z-index: 1;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity:1; }
+      100% { transform: translateY(-600px) rotate(45deg); opacity:0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Question GIF -->
+    <div class="gif-container">
+      <img 
+        src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTAxYzk3NjR5cnI0dzB6cDBkcmEzdTB1bHIzeW5yaGRudnpyNzdyMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/JRsQiAN79bPWUv43Ko/giphy.gif"
+        width="220"
+        alt="Cute Valentine GIF"
+      />
+    </div>
+
+    <h1>Will you be my Valentine, Fiance Bones? 💖</h1>
+
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    let yesSize = 1;
+    const noTexts = [
+      "Are you sure? 😳",
+      "Think again 🥺",
+      "Pleaseee 💔",
+      "Last chance 😈",
+      "Okay fine 😠"
+    ];
+    let noClickCount = 0;
+
+    noBtn.addEventListener("click", () => {
+      yesSize += 0.25;
+      yesBtn.style.transform = `scale(${yesSize})`;
+      noBtn.textContent = noTexts[noClickCount % noTexts.length];
+      noClickCount++;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:center;
+          background:#ffe6ee;
+          text-align:center;
+          font-family: 'Pacifico', cursive;
+          padding: 20px;
+          box-sizing: border-box;
+          overflow: hidden;
+        ">
+          <img 
+            src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzNremMzZDkxaHY0MDQxZnY3NWkwZXQyOG1tMjJ2aWV5NDVmeTRoNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/fvN5KrNcKKUyX7hNIA/giphy.gif"
+            width="240"
+            style="max-width:90%; margin-bottom:20px;"
+          />
+          <h1 style="
+            color:#ff4d6d;
+            font-size:2.5rem;
+          ">
+            Yayyy 💕 You’re my Valentine Bones 😘
+          </h1>
+        </div>
+      `;
+
+      // Start floating hearts
+      for(let i=0; i<30; i++){
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random()*window.innerWidth + "px";
+        heart.style.animationDuration = (3 + Math.random()*3) + "s";
+        heart.style.width = (10 + Math.random()*15) + "px";
+        heart.style.height = heart.style.width;
+        document.body.appendChild(heart);
+      }
+    });
+  </script>
+
+</body>
+</html>
